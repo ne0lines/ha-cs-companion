@@ -7,7 +7,7 @@ Flash a desk lamp when CS2 finds a match or turn the room gold after a win. [CS 
 1. Install CS Companion **0.1.328.0 or later** on your gaming PC and set up CS2 Game State Integration.
 2. [Open this custom repository in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=ne0lines&repository=ha-cs-companion&category=integration). Alternatively, open HACS → ⋮ → Custom repositories, paste `https://github.com/ne0lines/ha-cs-companion`, select **Integration** and choose **Add**.
 3. Download **CS Companion** in HACS and restart Home Assistant.
-4. In CS Companion, open **⚙ → Home Assistant → Enable and copy pairing code**. On desktop 0.1.328.0, use **ⓘ** instead. On subsequent visits use **Copy pairing code**.
+4. In CS Companion, open **⚙ → Home Assistant**, switch it on and enter the private IPv4 address of your server or `homeassistant.local`. **Detect** suggests a recently connected client, the address of `homeassistant.local` or a single private address with an active connection on port 8123. Check the suggestion, choose **Save & allow connection**, approve the Windows prompt and select **Copy pairing code**. On desktop 0.1.331.0 use ⚙ and on 0.1.328.0 use ⓘ to enable and copy directly. Those versions require manual firewall setup.
 5. In Home Assistant, go to **Settings → Devices & services → Add integration → CS Companion**. Paste the code and submit.
 
 The code contains your PC address and a reusable secret. Keep it private, clear clipboard history and never include it in issues. Each PC needs its own entry. If you already installed the same version manually, keep your existing configuration and download the integration through HACS for future updates.
@@ -51,6 +51,7 @@ The device includes one match event entity and 15 sensors for map, team, round i
 ## Connection help
 
 - Keep CS Companion running. Reserve a stable private IPv4 address for the PC. If the address or key changes, remove the entry and pair again.
+- **Save & allow connection** updates the app-managed inbound rule for one server on private networks. The desktop app saves the resolved address and checks it on each request. Save again if the server IP changes. Turning the switch off stops the listener and removes the managed rule. After switching back on, save again. Manually created rules remain unchanged.
 - Allow TCP 17842 only from your Home Assistant host on your private network. Never forward the port to the internet. Requests are signed and responses encrypted. Home Assistant polls once per second. Game data expires after 65 seconds without updates.
 - If Windows denies access when starting the listener, reserve the exact prefix in an elevated PowerShell window. Replace both placeholders with the actual PC address and Windows account before running it.
 

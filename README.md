@@ -7,7 +7,7 @@ Flash a desk lamp when CS2 finds a match or turn the room gold after a win. [CS 
 1. Install CS Companion **0.1.328.0 or later** on your gaming PC and set up CS2 Game State Integration.
 2. [Open this custom repository in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=ne0lines&repository=ha-cs-companion&category=integration). Alternatively, open HACS → ⋮ → Custom repositories, paste `https://github.com/ne0lines/ha-cs-companion`, select **Integration** and choose **Add**.
 3. Download **CS Companion** in HACS and restart Home Assistant.
-4. In CS Companion, open **ⓘ → Home Assistant → Enable and copy pairing code**. On subsequent visits use **Copy pairing code**.
+4. In CS Companion, open **⚙ → Home Assistant → Enable and copy pairing code**. On desktop 0.1.328.0, use **ⓘ** instead. On subsequent visits use **Copy pairing code**.
 5. In Home Assistant, go to **Settings → Devices & services → Add integration → CS Companion**. Paste the code and submit.
 
 The code contains your PC address and a reusable secret. Keep it private, clear clipboard history and never include it in issues. Each PC needs its own entry. If you already installed the same version manually, keep your existing configuration and download the integration through HACS for future updates.

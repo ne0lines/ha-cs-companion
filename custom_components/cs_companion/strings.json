@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "CS Companion",
-        "description": "In CS Companion, open ⓘ and copy the Home Assistant pairing code. Paste it below.",
+        "description": "In CS Companion, open ⚙ (ⓘ on 0.1.328.0) and copy the Home Assistant pairing code. Paste it below.",
         "data": {
           "password": "Pairing code"
         }

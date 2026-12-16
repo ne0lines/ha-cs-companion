@@ -42,7 +42,10 @@ Each event carries `type`, `host` and `entry_id`. Filter by host when using mult
 | Matchmaking | `accept_match` |
 | Round kills | `kill`, `double_kill`, `triple_kill`, `quad_kill`, `ace` |
 | Player | `death`, `assist`, `mvp` |
+| Bomb | `bomb_planted`, `bomb_defused`, `bomb_exploded` |
 | Result | `match_win`, `match_loss`, `match_draw` |
+
+Bomb events apply to the whole round, including while spectating. Replace `accept_match` in the example with `bomb_planted`, `bomb_defused` or `bomb_exploded`. These events require a desktop build newer than 0.1.333.0 and integration 0.3.0 or later.
 
 Every kill emits `kill`. The fifth kill in a round also emits `ace`. Results use the last known local team and final scores. Missing game updates can cause missed events.
 

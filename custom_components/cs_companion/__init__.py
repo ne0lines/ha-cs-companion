@@ -16,7 +16,8 @@ import logging
 DOMAIN = "cs_companion"
 PLATFORMS = ["sensor", "event"]
 EVENTS = ("accept_match", "kill", "double_kill", "triple_kill", "quad_kill",
-          "ace", "death", "assist", "mvp", "match_win", "match_loss", "match_draw")
+          "ace", "death", "assist", "mvp", "bomb_planted", "bomb_defused", "bomb_exploded",
+          "match_win", "match_loss", "match_draw")
 
 
 async def fetch(hass, config):

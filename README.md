@@ -1,0 +1,61 @@
+# CS Companion for Home Assistant
+
+Flash a desk lamp when CS2 finds a match or turn the room gold after a win. [CS Companion for Windows](https://cs-companion.com/#home-assistant) sends match data over your local network. No MQTT broker is required.
+
+## Install with HACS
+
+1. Install CS Companion **0.1.328.0 or later** on your gaming PC and set up CS2 Game State Integration.
+2. [Open this custom repository in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=ne0lines&repository=ha-cs-companion&category=integration). Alternatively, open HACS → ⋮ → Custom repositories, paste `https://github.com/ne0lines/ha-cs-companion`, select **Integration** and choose **Add**.
+3. Download **CS Companion** in HACS and restart Home Assistant.
+4. In CS Companion, open **ⓘ → Home Assistant → Enable and copy pairing code**. On subsequent visits use **Copy pairing code**.
+5. In Home Assistant, go to **Settings → Devices & services → Add integration → CS Companion**. Paste the code and submit.
+
+The code contains your PC address and a reusable secret. Keep it private, clear clipboard history and never include it in issues. Each PC needs its own entry. If you already installed the same version manually, keep your existing configuration and download the integration through HACS for future updates.
+
+## Try a match alert
+
+Enable match notifications in CS Companion. In Home Assistant, listen for `cs_companion_event` under **Developer Tools → Events**. The `accept_match` event detects the match sound. You still accept the match yourself.
+
+In an automation's YAML editor, replace `light.desk` with your own light. Flash support depends on the light.
+
+```yaml
+alias: Flash desk light when CS2 finds a match
+triggers:
+  - trigger: event
+    event_type: cs_companion_event
+    event_data:
+      type: accept_match
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.desk
+    data:
+      flash: short
+```
+
+## Events and sensors
+
+Each event carries `type`, `host` and `entry_id`. Filter by host when using multiple PCs.
+
+| Group | Event types |
+| --- | --- |
+| Matchmaking | `accept_match` |
+| Round kills | `kill`, `double_kill`, `triple_kill`, `quad_kill`, `ace` |
+| Player | `death`, `assist`, `mvp` |
+| Result | `match_win`, `match_loss`, `match_draw` |
+
+Every kill emits `kill`. The fifth kill in a round also emits `ace`. Results use the last known local team and final scores. Missing game updates can cause missed events.
+
+The device includes one match event entity and 15 sensors for map, team, round index, match phase, round phase, CT score, T score, kills, deaths, assists, MVPs, round kills, health, armor and money.
+
+## Connection help
+
+- Keep CS Companion running. Reserve a stable private IPv4 address for the PC. If the address or key changes, remove the entry and pair again.
+- Allow TCP 17842 only from your Home Assistant host on your private network. Never forward the port to the internet. Requests are signed and responses encrypted. Home Assistant polls once per second. Game data expires after 65 seconds without updates.
+- If Windows denies access when starting the listener, reserve the exact prefix in an elevated PowerShell window. Replace both placeholders with the actual PC address and Windows account before running it.
+
+```powershell
+netsh http add urlacl url=http://<PC-IP>:17842/cs-companion/ user=<PCNAME\username>
+```
+
+- To select another adapter, set the Windows user variable `CS_COMPANION_HA_IP` to the desired private IPv4 address and restart the app. To revoke the code and disable the listener, exit the app, remove both `CS_COMPANION_HA_KEY` and `CS_COMPANION_HA_IP` from the user environment, sign out and back in, then restart. Remove any firewall exception or URL reservation you created if no longer needed.

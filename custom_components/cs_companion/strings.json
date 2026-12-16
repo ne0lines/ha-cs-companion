@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "CS Companion",
+        "description": "In CS Companion, open ⓘ and copy the Home Assistant pairing code. Paste it below.",
+        "data": {
+          "password": "Pairing code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Check address, key, firewall and desktop listener.",
+      "invalid_code": "Copy the complete code from CS Companion."
+    },
+    "abort": {
+      "already_configured": "This PC is already configured."
+    }
+  }
+}
